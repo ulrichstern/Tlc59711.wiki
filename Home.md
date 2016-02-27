@@ -13,7 +13,7 @@ There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59
 
 ### API documentation
 
-See the comments in [Tlc59711.h](https://github.com/ulrichstern/Tlc59711/blob/master/Tlc59711.h).  There is also an Arduino sketch ([Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino)) that shows how to use the library and runs multiple tests.
+See the comments in [Tlc59711.h](https://github.com/ulrichstern/Tlc59711/blob/master/Tlc59711.h).  There are also two example sketches: the library's [HelloWorld.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/HelloWorld/HelloWorld.ino) and [Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino), which runs multiple tests and uses most of the library in the process.
 
 ### Flickering
 
