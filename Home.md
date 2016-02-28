@@ -5,10 +5,14 @@ An Arduino library for controlling TI's TLC59711.
 ### Why?
 
 There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59711), which I used initially.  After working with and improving Adafruit's code for some time, little was left of the original code, and I decided to do a rewrite from scratch.  The new library offers these advantages:
-* avoids deprecated SPI library calls (making it, e.g., Teensy compatible)
 * significantly improved SPI performance
-* added API access to the TLC59711's global brightness control and TMGRST bit
-* added convenience functions that set values for all chips and LEDs
+ * on the Arduino Uno, the speedup between the fastest data transfer modes of old and new library is about 3.5 times
+* test code with good code coverage and focus on reliability
+* avoids deprecated SPI library calls (making it, e.g., Teensy compatible)
+* wider API
+ * data transfer modes have wider range and can be changed online
+ * access to the TLC59711's global brightness control and TMGRST bit
+ * convenience functions that set values for all chips and LEDs
 * fixed some minor issues
 
 ### API documentation
@@ -23,7 +27,7 @@ Flickering seems a common problem with PWM LED drivers, and two of the tests in 
 
 At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  The Arduino Uno seems not to support 10 MHz and use 8 MHz instead, making the theoretical minimum 0.125 μs per bit.
 
-On the **Arduino Uno**, the fastest the library can transfer is 0.27 μs per bit (see below), so it is about a factor 2 off.  Adafruit's library needed about 0.93 μs per bit (not shown).  Also note that the difference between the fastest SPI library option and the "no hardware support" option is almost 2 orders of magnitude.
+On the **Arduino Uno**, the fastest the library can transfer is 0.27 μs per bit (see below), so it is about a factor 2 off.  Adafruit's library needs about 0.93 μs per bit in its fastest mode (not shown).  Also note that the difference between the fastest SPI library option and the "no hardware support" option is almost 2 orders of magnitude.
 
     testing Tlc59711 library
     number chips: 2
