@@ -25,7 +25,7 @@ Flickering seems a common problem with PWM LED drivers, and two of the tests in 
 
 ### Running the tests
 
-See [Running Tlc59711Test](wiki/Running-Tlc59711Test).
+See [[Running Tlc59711Test]].
 
 ### Data transfer speed
 
