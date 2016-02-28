@@ -23,6 +23,10 @@ See the comments in [Tlc59711.h](https://github.com/ulrichstern/Tlc59711/blob/ma
 
 Flickering seems a common problem with PWM LED drivers, and two of the tests in [Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino) aim at making possible flickering visible.  They were inspired by the discussion on this [post](http://procrastinative.ninja/2014/07/19/tlc5947-via-spi-on-raspberry-pi/) and this [thread](https://forum.pjrc.com/threads/28460) on PJRC's Forum.  For my setup (Arduino Uno, [Adafruit boards](https://www.adafruit.com/products/1455)), none of the data transfer modes used during the tests caused flickering.
 
+### Running the tests
+
+See [Running Tlc59711Test](wiki/Running-Tlc59711Test).
+
 ### Data transfer speed
 
 At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  The Arduino Uno seems not to support 10 MHz and use 8 MHz instead, making the theoretical minimum 0.125 μs per bit.
