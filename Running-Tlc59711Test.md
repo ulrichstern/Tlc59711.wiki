@@ -1,6 +1,6 @@
 # Running Tlc59711Test
 
-This page has a few notes on running the library's test code ([Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino)).
+This page has a few notes on running the library's test code ([Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino)).
 
 ### Basics
 
