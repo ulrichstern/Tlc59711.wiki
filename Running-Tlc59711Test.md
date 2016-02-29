@@ -6,13 +6,13 @@ This page has a few notes on running the library's test code ([Tlc59711Test.ino]
 
 One iteration of the test loop (see sample output below) has three parts:
 
-1. timing of `write()`
+1. timing of `write()` (see [Tlc59711.h](../blob/master/Tlc59711.h))
 2. flicker and reliability tests ("flicker ramp," "blink," and "flicker constant")
 3. API tests ("brightness red" and "R0 1st chip, B3 last chip")
 
-You should observe your LEDs for flickering (values are written at about 30 Hz) during 2., at least for the transfer mode you plan to use.  (The flicker and reliability tests are run for each transfer mode.)
+You should observe your LEDs for flickering (values are written at about 30 Hz) during the tests in 2., at least for the transfer mode you plan to use.  (The flicker and reliability tests are run for each transfer mode.)
 
-The API tests in 3. were mainly for myself.  They are run for only the fastest transfer mode for the Arduino Uno.
+The API tests in 3. were mainly for myself.  They are run for only the "SPI, 10 MHz, buffer" transfer mode.
 
 ### One iteration of test loop
 
@@ -71,4 +71,4 @@ Sample output on Arduino Uno:
 
 ### Cool idea?
 
-In principle, one could do a special test setup with, e.g., small resistors in series with the LEDs and have the Arduino `analogRead()` the voltages in these resistors continuously to look, e.g., for flickering issues.
+In principle, one could do a special test setup with, e.g., small resistors in series with the LEDs and have the Arduino `analogRead()` the voltages in these resistors continuously to automatically look, e.g., for flickering issues.
