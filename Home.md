@@ -17,11 +17,11 @@ There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59
 
 ### API documentation
 
-See the comments in [Tlc59711.h](https://github.com/ulrichstern/Tlc59711/blob/master/Tlc59711.h).  There are also two example sketches: the library's [HelloWorld.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/HelloWorld/HelloWorld.ino) and [Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino), which runs multiple tests and uses most of the library in the process.
+See the comments in [Tlc59711.h](../blob/master/Tlc59711.h).  There are also two example sketches: the library's [HelloWorld.ino](../blob/master/examples/HelloWorld/HelloWorld.ino) and [Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino), which runs multiple tests and uses most of the library in the process.
 
 ### Flickering
 
-Flickering seems a common problem with PWM LED drivers, and two of the tests in [Tlc59711Test.ino](https://github.com/ulrichstern/Tlc59711/blob/master/examples/Tlc59711Test/Tlc59711Test.ino) aim at making possible flickering visible.  They were inspired by the discussion on this [post](http://procrastinative.ninja/2014/07/19/tlc5947-via-spi-on-raspberry-pi/) and this [thread](https://forum.pjrc.com/threads/28460) on PJRC's Forum.  For my setup (Arduino Uno, [Adafruit boards](https://www.adafruit.com/products/1455)), none of the data transfer modes used during the tests caused flickering.
+Flickering seems a common problem with PWM LED drivers, and two of the tests in [Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino) aim at making possible flickering visible.  They were inspired by the discussion on this [post](http://procrastinative.ninja/2014/07/19/tlc5947-via-spi-on-raspberry-pi/) and this [thread](https://forum.pjrc.com/threads/28460) on PJRC's Forum.  For my setup (Arduino Uno, [Adafruit boards](https://www.adafruit.com/products/1455)), none of the data transfer modes used during the tests caused flickering.
 
 ### Running the tests
 
@@ -61,8 +61,8 @@ On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Referenc
 ### How does the TLC59711 know when a transfer is done?
 
 The TLC59711 keeps track of the duration between the last two SCKI rising edges.  If it does not see a SCKI rising edge for 8 times this duration (and the MSB-side of its shift register has the command code 25h), a latch pulse is generated (see [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf) pg. 22).  So it is important to
-* transfer the data for all cascaded TLC59711 chips with **not too much variation in time per bit**.  This is the reason the library disables interrupts via `cli()` during `write()` (see [Tlc59711.cpp](https://github.com/ulrichstern/Tlc59711/blob/master/Tlc59711.cpp)).  Without hardware support, however, the Arduino Uno needs about 20 μs per bit (see above), which makes disabling interrupts less important.  Moreover, 20 μs per bit is about 4.5 ms per chip, and disabling interrupts for more than 1 ms causes, e.g., `millis()` and `micros()` to be incorrect, see this [Stack Exchange answer](http://arduino.stackexchange.com/a/4381/14765).
-* **wait after the transfer** if one wants to guarantee that the new values get latched (become active).  In the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.  The default value for `postXferDelayMicros` without hardware support (see `beginSlow()` in [Tlc59711.h](https://github.com/ulrichstern/Tlc59711/blob/master/Tlc59711.h)) is appropriate for the Arduino Uno; but, for example, 12 μs would be sufficient for the Teensy 3.2.
+* transfer the data for all cascaded TLC59711 chips with **not too much variation in time per bit**.  This is the reason the library disables interrupts via `cli()` during `write()` (see [Tlc59711.cpp](../blob/master/Tlc59711.cpp)).  Without hardware support, however, the Arduino Uno needs about 20 μs per bit (see above), which makes disabling interrupts less important.  Moreover, 20 μs per bit is about 4.5 ms per chip, and disabling interrupts for more than 1 ms causes, e.g., `millis()` and `micros()` to be incorrect, see this [Stack Exchange answer](http://arduino.stackexchange.com/a/4381/14765).
+* **wait after the transfer** if one wants to guarantee that the new values get latched (become active).  In the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.  The default value for `postXferDelayMicros` without hardware support (see `beginSlow()` in [Tlc59711.h](../blob/master/Tlc59711.h)) is appropriate for the Arduino Uno; but, for example, 12 μs would be sufficient for the Teensy 3.2.
 
 ### Electronics notes
 
