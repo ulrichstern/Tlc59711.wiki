@@ -29,9 +29,13 @@ See [[Running Tlc59711Test]].
 
 ### Data transfer speed
 
-At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  The Arduino Uno seems not to support 10 MHz and use 8 MHz instead, making the theoretical minimum 0.125 μs per bit.
+Data is transferred to the TLC59711 using the library's `write()` function either
+* with hardware support (see `beginFast()`) or
+* without (see `beginSlow()`).
 
-On the **Arduino Uno**, the fastest the library can transfer is 0.27 μs per bit (see below), so it is about a factor 2 off.  Adafruit's library needs about 0.93 μs per bit in its fastest mode (not shown).  Also note that the difference between the fastest SPI library option and the "no hardware support" option is almost 2 orders of magnitude.
+The "with hardware support" option uses the [SPI library](https://www.arduino.cc/en/Reference/SPI) internally and is referred to as "SPI" below.  At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  The SPI library on the Arduino Uno seems not to support 10 MHz and use 8 MHz instead, making the theoretical minimum 0.125 μs per bit.
+
+On the **Arduino Uno**, the fastest the library can transfer is 0.27 μs per bit (see below), so it is about a factor 2 off from the theoretical minimum.  Adafruit's library needs about 0.93 μs per bit in its fastest mode (SPI with SPI_CLOCK_DIV2); the slower speed is due to its calling the SPI library once for every 8 bits and a compiler optimization issue.  Also note that the difference between the fastest SPI library option and the "no hardware support" option is almost 2 orders of magnitude.
 
     testing Tlc59711 library
     number chips: 2
@@ -61,8 +65,8 @@ On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Referenc
 ### How does the TLC59711 know when a transfer is done?
 
 The TLC59711 keeps track of the duration between the last two SCKI rising edges.  If it does not see a SCKI rising edge for 8 times this duration (and the MSB-side of its shift register has the command code 25h), a latch pulse is generated (see [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf) pg. 22).  So it is important to
-* transfer the data for all cascaded TLC59711 chips with **not too much variation in time per bit**.  This is the reason the library disables interrupts via `cli()` during `write()` (see [Tlc59711.cpp](../blob/master/Tlc59711.cpp)).  Without hardware support, however, the Arduino Uno needs about 20 μs per bit (see above), which makes disabling interrupts less important.  Moreover, 20 μs per bit is about 4.5 ms per chip, and disabling interrupts for more than 1 ms causes, e.g., `millis()` and `micros()` to be incorrect, see this [Stack Exchange answer](http://arduino.stackexchange.com/a/4381/14765).
-* **wait after the transfer** if one wants to guarantee that the new values get latched (become active).  In the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.  The default value for `postXferDelayMicros` without hardware support (see `beginSlow()` in [Tlc59711.h](../blob/master/Tlc59711.h)) is appropriate for the Arduino Uno; but, for example, 12 μs would be sufficient for the Teensy 3.2.
+* transfer the data for all cascaded TLC59711 chips with **not too much variation in time per bit**.  This is the reason the library disables interrupts via `cli()` during `write()` (see [Tlc59711.cpp](../blob/master/Tlc59711.cpp)).  Without hardware support, however, the Arduino Uno needs about 20 μs per bit (see above), which makes disabling interrupts less important.  Moreover, 20 μs per bit is about 4.5 ms per chip, and disabling interrupts for more than 1 ms causes, e.g., `millis()` and `micros()` to be incorrect, see this [Stack Exchange answer](http://arduino.stackexchange.com/a/4381/14765).  This is why whether to allow interrupts is a parameter for `beginSlow()`. 
+* **wait after the transfer** if one wants to guarantee that the new values got latched (became active) by the time `write()` returns.  In the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.  The default values for `postXferDelayMicros` in `beginFast()` and `beginSlow()` depend on the time per bit and possibly need (if the time per bit goes up) or should be adjusted.  E.g., `beginSlow()`'s 200 μs is appropriate for the Arduino Uno (and offers a good margin of safety), but 12 μs would be sufficient for the Teensy 3.2.
 
 ### Electronics notes
 
@@ -70,6 +74,8 @@ While I like the [Adafruit boards](https://www.adafruit.com/products/1455), thei
 * Adafruit's VCC is connected to the TLC's VREG (**not** the TLC's VCC)
 * Adafruit's V+ is connected to the TLC's VCC
 
-For my setup, I used the lower Application Circuit Example on page 2 of the [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf), powering the TLCs directly from the Arduino Uno's 5V and using a VLED of 9V (with four 2.1V LEDs per channel).  Note that not connecting VREG to VCC and 5V can damage the chip when using a 5V microcontroller: VREG would have been 3.3V then, the *absolute maximum* voltage on SDTI and SCKI according to the datasheet is VREG + 0.6V, and the datasheet states "Stresses beyond those listed under absolute maximum ratings may cause permanent damage to the device."
+I the following, I use the TLC's naming.
+
+For my setup, I used the lower Application Circuit Example on page 2 of the [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf), powering the TLCs directly from the Arduino Uno's 5V and using a VLED of 9V (with four 2.1V LEDs per channel).  Note that not connecting VREG to VCC and 5V can damage the chip when using a 5V microcontroller: for an "open" (capacitor only) VREG and VCC = 5V, the TLC's internal linear regulator is active, VREG is 3.3V, the *absolute maximum* voltage on SDTI and SCKI according to the datasheet is VREG + 0.6V, and the datasheet states "Stresses beyond those listed under absolute maximum ratings may cause permanent damage to the device."
 
 Adafruit actually got this wrong in their "learn" article for the board, see page [Connecting to the Arduino](https://learn.adafruit.com/tlc5947-tlc59711-pwm-led-driver-breakout/connecting-to-the-arduino).  In addition, for their wiring, the TLC regulates its VREG pin to 3.3V, and the pin is connected to the Arduino's 3.3V output.  This seems wrong, but how much harm is done due to this likely depends, e.g., on how precise the two regulators are.
