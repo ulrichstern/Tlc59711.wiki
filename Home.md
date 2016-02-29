@@ -74,7 +74,7 @@ While I like the [Adafruit boards](https://www.adafruit.com/products/1455), thei
 * Adafruit's VCC is connected to the TLC's VREG (**not** the TLC's VCC)
 * Adafruit's V+ is connected to the TLC's VCC
 
-I the following, I use the TLC's naming.
+In the following, I use the TLC's naming.
 
 For my setup, I used the lower Application Circuit Example on page 2 of the [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf), powering the TLCs directly from the Arduino Uno's 5V and using a VLED of 9V (with four 2.1V LEDs per channel).  Note that not connecting VREG to VCC and 5V can damage the chip when using a 5V microcontroller: for an "open" (capacitor only) VREG and VCC = 5V, the TLC's internal linear regulator is active, VREG is 3.3V, the *absolute maximum* voltage on SDTI and SCKI according to the datasheet is VREG + 0.6V, and the datasheet states "Stresses beyond those listed under absolute maximum ratings may cause permanent damage to the device."
 
