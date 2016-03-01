@@ -33,7 +33,7 @@ Data is transferred to the TLC59711 using the library's `write()` function eithe
 * with hardware support (see `beginFast()`) or
 * without (see `beginSlow()`).
 
-The "with hardware support" option uses the [SPI library](https://www.arduino.cc/en/Reference/SPI) internally and is referred to as "SPI" below.  At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  The SPI library on the Arduino Uno seems not to support 10 MHz and use 8 MHz instead, making the theoretical minimum 0.125 μs per bit.
+The "with hardware support" option uses the [SPI library](https://www.arduino.cc/en/Reference/SPI) internally and is referred to as "SPI" below.  At 10 MHz SPI clock (the TLC59711's maximum), a bit should take as little as 0.1 μs.  For the Arduino Uno, the hardware support can operate at an SPI clock of 8 MHz but not 10 MHz (the SPI library picks 8 MHz when 10 MHz are requested), making the theoretical minimum 0.125 μs per bit.
 
 On the **Arduino Uno**, the fastest the library can transfer is 0.27 μs per bit (see below), so it is about a factor 2 off from the theoretical minimum.  Adafruit's library needs about 0.93 μs per bit in its fastest mode (SPI with SPI_CLOCK_DIV2); the slower speed is due to its calling the SPI library once for every 8 bits and a compiler optimization issue.  Also note that the difference between the fastest SPI library option and the "no hardware support" option is almost 2 orders of magnitude.
 
