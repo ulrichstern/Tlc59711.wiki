@@ -17,7 +17,7 @@ There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59
 
 ### API documentation
 
-See the comments in [Tlc59711.h](../blob/master/Tlc59711.h).  There are also two example sketches: the library's [HelloWorld.ino](../blob/master/examples/HelloWorld/HelloWorld.ino) and [Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino), which runs multiple tests and uses most of the library in the process.
+The fastest intro is the library's [HelloWorld.ino](../blob/master/examples/HelloWorld/HelloWorld.ino) example sketch.  For more details, see the comments in [Tlc59711.h](../blob/master/Tlc59711.h) and the library's test code ([Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino)) that uses most of the library.
 
 ### Flickering
 
