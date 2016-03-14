@@ -2,6 +2,8 @@
 
 This page has a few notes on running the library's test code ([Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino)).
 
+**Note**: this page is slightly outdated; it does not yet include the "latch pulse" test I recently added.
+
 ### Basics
 
 One iteration of the test loop (see sample output below) has three parts:
