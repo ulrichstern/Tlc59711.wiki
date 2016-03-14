@@ -2,7 +2,7 @@
 
 This page has a few notes on running the library's test code ([Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino)).
 
-**Note**: this page is slightly outdated; it does not yet include the "latch pulse" test I recently added.
+**Note**: this page is slightly outdated; it does not yet include the "latch pulse" test I recently added.  I do have the test in a separate sketch for Adafruit's library ([LatchPulseTest.ino](../blob/master/examples/LatchPulseTest/LatchPulseTest.ino)), however, and the comments in that file describe the test.
 
 ### Basics
 
