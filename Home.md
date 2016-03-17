@@ -76,7 +76,8 @@ The TLC59711 keeps track of the duration between the last two SCKI rising edges 
       * for the new library and my setup, of the transfer modes in [Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino), only "SPI, 10 MHz, 16 bits at a time" did not pass the "latch pulse" test.
   * note that it is **good to test your particular chips**; the TLC59711's internal oscillator, which is used to measure the time per bit, can range from 7 MHz to 12 MHz, which can cause some variation in how soon a possible latch pulse is generated.  (The shortest wait should occur if the internal oscillator is just slightly slower than the SPI clock.)
 * **wait after the transfer** if one wants to guarantee that the new values got latched (became active) by the time `write()` returns.
-  * in the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.  The default values for `postXferDelayMicros` in `beginFast()` and `beginSlow()` depend on the time per bit and possibly need (if the time per bit goes up) or should be adjusted.  E.g., `beginSlow()`'s 200 μs is appropriate for the Arduino Uno (and offers a good margin of safety), but 12 μs would be sufficient for the Teensy 3.2.
+  * in the library, `delayMicroseconds(postXferDelayMicros_)` at the end of `write()` serves this purpose.
+  * the default values for `postXferDelayMicros` in `beginFast()` and `beginSlow()` depend on the time per bit and possibly need (if the time per bit goes up) or should be adjusted.  E.g., `beginSlow()`'s 200 μs is appropriate for the Arduino Uno (and, at about 10 times the time per bit, offers a good margin of safety), but 12 μs would be sufficient for the Teensy 3.2.
 
 ### Electronics notes
 
