@@ -1,6 +1,6 @@
 # Tlc59711
 
-An Arduino library for controlling TI's TLC59711.
+An Arduino library for controlling TI's TLC59711 (or TLC5971).
 
 ### Why?
 
