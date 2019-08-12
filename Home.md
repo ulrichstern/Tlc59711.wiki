@@ -6,15 +6,15 @@ An Arduino library for controlling TI's TLC59711 (or TLC5971).
 
 There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59711), which I used initially.  After working with and improving Adafruit's code for some time, little was left of the original code, and I decided to do a rewrite from scratch.  The new library offers these advantages:
 * improved SPI reliability
- * on the Arduino Uno, the old library can cause incorrect values to be latched (used) by the TLC59711 even at 2 MHz SPI clock, while the new library works reliably at 8 MHz
+  * on the Arduino Uno, the old library can cause incorrect values to be latched (used) by the TLC59711 even at 2 MHz SPI clock, while the new library works reliably at 8 MHz
 * significantly improved SPI performance
- * on the Arduino Uno, the speedup between the fastest data transfer modes of old (Adafruit) and new library is about 4.8 times (3.5 times for [releases](../releases) before v1.0.2)
+  * on the Arduino Uno, the speedup between the fastest data transfer modes of old (Adafruit) and new library is about 4.8 times (3.5 times for [releases](../releases) before v1.0.2)
 * test code with good code coverage and focus on reliability
 * avoids deprecated SPI library calls (making it, e.g., Teensy compatible)
 * wider API
- * data transfer modes have wider range and can be changed online
- * access to the TLC59711's global brightness control and TMGRST bit
- * convenience functions that set values for all chips and LEDs
+  * data transfer modes have wider range and can be changed online
+  * access to the TLC59711's global brightness control and TMGRST bit
+  * convenience functions that set values for all chips and LEDs
 * fixed some minor issues
 
 ### API documentation
