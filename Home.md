@@ -17,6 +17,10 @@ There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59
   * convenience functions that set values for all chips and LEDs
 * fixed some minor issues
 
+### Our application
+
+We use the TLC59711 and TLC5971 for high-throughput behavior-dependent optogenetic stimulation of _Drosophila_ in my [wife's neurobio lab](http://www.rebeccayang.org/), see the [SkinnerTrax](https://github.com/ulrichstern/SkinnerTrax/wiki) project on GitHub.  [Movie 3](https://www.youtube.com/watch?v=CrW7OIEgmvo) on the lab web page shows SkinnerTrax in action, controlling a board with a Teensy 3.2, 8 TLC59711, and 80 LEDs.  (There are two cameras per board; the movie shows SkinnerTrax using only one of the two cameras.  SkinnerTrax can handle multiple boards on a "regular" machine.)
+
 ### API documentation
 
 The fastest intro is the library's [HelloWorld.ino](../blob/master/examples/HelloWorld/HelloWorld.ino) example sketch.  For more details, see the comments in [Tlc59711.h](../blob/master/Tlc59711.h) and the library's test code ([Tlc59711Test.ino](../blob/master/examples/Tlc59711Test/Tlc59711Test.ino)) that uses most of the library.
@@ -64,6 +68,14 @@ On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Referenc
     xfer: no hardware support, interrupts...
       per write(): 626.5 us, per bit: 1.40 us
 
+Here the Teensy 3.2 numbers for 20 MHz transfer rate, which the TLC5971 but not the TLC59711 supports:  (I switched to the TLC5971 for new designs for the faster transfer rate.)
+
+    test: timing 100 write() calls
+    xfer: SPI, 20 MHz, buffer...
+      per write(): 38.7 us, per bit: 0.086 us
+    xfer: SPI, 20 MHz, 16 bits at a time...
+      per write(): 42.7 us, per bit: 0.095 us
+
 ### How does the TLC59711 know when a transfer is done?
 
 The TLC59711 keeps track of the duration between the last two SCKI rising edges (time per bit).  If it does not see a SCKI rising edge for 8 times this duration (and the MSB-side of its shift register has the command code 25h), a latch pulse is generated (see [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf) pg. 22).  So it is important to
@@ -81,7 +93,7 @@ The TLC59711 keeps track of the duration between the last two SCKI rising edges 
 
 ### Electronics notes
 
-While I like the [Adafruit boards](https://www.adafruit.com/products/1455), their pin naming is "not optimal":
+Before designing my own boards and switching to the Teensy 3.2, I used [Adafruit's TLC59711 boards](https://www.adafruit.com/products/1455) and the Arduino Uno.  While I like Adafruit's boards, their pin naming is "not optimal":
 * Adafruit's VCC is connected to the TLC's VREG (**not** the TLC's VCC)
 * Adafruit's V+ is connected to the TLC's VCC
 
