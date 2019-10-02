@@ -52,17 +52,17 @@ On the **Arduino Uno**, the fastest the library can transfer is 0.19 μs per bit
     xfer: no hardware support, interrupts...
       per write(): 8909.7 us, per bit: 19.89 us
 
-On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Reference/SPITransfer) ("16 bits at a time" below) is faster than a buffer transfer and gets close to the theoretical minimum of 0.125 μs per bit:  (The Teensy 3.2 may actually use an SPI clock closer to 10 MHz; I took a quick look at the SPI code, but the look was not long enough to be certain which code actually runs on the Teensy.)
+On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Reference/SPITransfer) ("16 bits at a time" below) used to be faster than a buffer transfer (60.2 μs vs. 78.4 μs per `write()`), but when I reran Tlc59711Test using Teensyduino 1.47, both got close to the theoretical minimum of 0.125 μs per bit:  (The Teensy 3.2 may actually use an SPI clock closer to 10 MHz; I took a quick look at the SPI code, but the look was not long enough to be certain which code actually runs on the Teensy.)
 
     test: timing 100 write() calls
     xfer: SPI, 10 MHz, buffer...
-      per write(): 78.4 us, per bit: 0.18 us
+      per write(): 56.8 us, per bit: 0.13 us
     xfer: SPI, 10 MHz, 16 bits at a time...
-      per write(): 60.2 us, per bit: 0.13 us
+      per write(): 59.2 us, per bit: 0.13 us
     xfer: SPI, 2 MHz, buffer...
-      per write(): 238.4 us, per bit: 0.53 us
+      per write(): 234.7 us, per bit: 0.52 us
     xfer: no hardware support, interrupts...
-      per write(): 540.5 us, per bit: 1.21 us
+      per write(): 626.5 us, per bit: 1.40 us
 
 ### How does the TLC59711 know when a transfer is done?
 
