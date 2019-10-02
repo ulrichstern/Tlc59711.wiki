@@ -19,7 +19,7 @@ There already is [Adafruit's library](https://github.com/adafruit/Adafruit_TLC59
 
 ### Our application
 
-We use the TLC59711 and TLC5971 for high-throughput behavior-dependent optogenetic stimulation of _Drosophila_ in my [wife's neurobio lab](http://www.rebeccayang.org/), see the [SkinnerTrax](https://github.com/ulrichstern/SkinnerTrax/wiki) project on GitHub.  [Movie 3](https://www.youtube.com/watch?v=CrW7OIEgmvo) on the lab web page shows SkinnerTrax in action, controlling a board with a Teensy 3.2, 8 TLC59711, and 80 LEDs.  (There are two cameras per board; the movie shows SkinnerTrax using only one of the two cameras.  SkinnerTrax can handle multiple boards on a "regular" machine.)
+We use the TLC59711 and TLC5971 for high-throughput behavior-dependent optogenetic stimulation of _Drosophila_ in my [wife's neurobio lab](http://www.rebeccayang.org/), see the [SkinnerTrax](https://github.com/ulrichstern/SkinnerTrax/wiki) project on GitHub.  [Movie 3](https://www.youtube.com/watch?v=CrW7OIEgmvo) on the lab web page shows SkinnerTrax in action, controlling a board with a Teensy 3.2, 8 TLC59711s, and 80 LEDs.  (There are two cameras per board; the movie shows SkinnerTrax using only one of the two cameras.  SkinnerTrax can handle multiple boards on a "regular" machine.)
 
 ### API documentation
 
