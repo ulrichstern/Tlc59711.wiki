@@ -56,7 +56,7 @@ On the **Arduino Uno**, the fastest the library can transfer is 0.19 μs per bit
     xfer: no hardware support, interrupts...
       per write(): 8909.7 us, per bit: 19.89 us
 
-On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Reference/SPITransfer) ("16 bits at a time" below) used to be faster than a buffer transfer (60.2 μs vs. 78.4 μs per `write()`), but when I reran Tlc59711Test using Teensyduino 1.47, both got close to the theoretical minimum of 0.125 μs per bit:  (The Teensy 3.2 may actually use an SPI clock closer to 10 MHz; I took a quick look at the SPI code, but the look was not long enough to be certain which code actually runs on the Teensy.)
+On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Reference/SPITransfer) ("16 bits at a time" below) used to be faster than a buffer transfer (60.2 μs vs. 78.4 μs per `write()`), but when I reran Tlc59711Test using Teensyduino 1.47, both transfer modes got close to the theoretical minimum of 0.125 μs per bit:  (The Teensy 3.2 may actually use an SPI clock closer to 10 MHz; I took a quick look at the SPI code, but the look was not long enough to be certain which code actually runs on the Teensy.)
 
     test: timing 100 write() calls
     xfer: SPI, 10 MHz, buffer...
