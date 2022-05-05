@@ -76,6 +76,14 @@ Here the Teensy 3.2 numbers for 20 MHz transfer rate, which the TLC5971 but not 
     xfer: SPI, 20 MHz, 16 bits at a time...
       per write(): 39.7 us, per bit: 0.089 us
 
+Finally, here **Teensy LC** numbers, given the Teensy 3.2 is currently (May 2022) hard to get and the Teensy 4.0 uses more power, for 20 MHz transfer rate with `postXferDelayMicros` 2:
+
+    test: timing 100 write() calls
+    xfer: SPI, 20 MHz, buffer...
+      per write(): 64.6 us, per bit: 0.144 us
+    xfer: SPI, 20 MHz, 16 bits at a time...
+      per write(): 80.3 us, per bit: 0.179 us
+
 ### How does the TLC59711 know when a transfer is done?
 
 The TLC59711 keeps track of the duration between the last two SCKI rising edges (time per bit).  If it does not see a SCKI rising edge for 8 times this duration (and the MSB-side of its shift register has the command code 25h), a latch pulse is generated (see [datasheet](https://www.adafruit.com/datasheets/tlc59711.pdf) pg. 22).  So it is important to
