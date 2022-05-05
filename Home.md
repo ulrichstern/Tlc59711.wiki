@@ -68,13 +68,13 @@ On the **Teensy 3.2**, using [`transfer16()`](https://www.arduino.cc/en/Referenc
     xfer: no hardware support, interrupts...
       per write(): 626.5 us, per bit: 1.40 us
 
-Here the Teensy 3.2 numbers for 20 MHz transfer rate, which the TLC5971 but not the TLC59711 supports:  (I switched to the TLC5971 for new designs for the faster transfer rate.)
+Here the Teensy 3.2 numbers for 20 MHz transfer rate, which the TLC5971 but not the TLC59711 supports, with `postXferDelayMicros` 1 (see below):  (I switched to the TLC5971 for new designs for the faster transfer rate.)
 
     test: timing 100 write() calls
     xfer: SPI, 20 MHz, buffer...
-      per write(): 38.7 us, per bit: 0.086 us
+      per write(): 35.7 us, per bit: 0.080 us
     xfer: SPI, 20 MHz, 16 bits at a time...
-      per write(): 42.7 us, per bit: 0.095 us
+      per write(): 39.7 us, per bit: 0.089 us
 
 ### How does the TLC59711 know when a transfer is done?
 
